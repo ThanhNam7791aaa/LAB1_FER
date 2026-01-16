@@ -1,0 +1,376 @@
+/* Import Google Font - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: 'Poppins', system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+
+    color-scheme: light;
+    color: #1a1a1a;
+    background-color: #ffffff;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 320px;
+    min-height: 100vh;
+    overflow: hidden;
+
+    /* Animated Gradient Background - Deep contrast */
+    background: linear-gradient(-45deg, #020024, #090979, #00d4ff, #9b59b6);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+
+    position: relative;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Petals Container */
+.petals-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Base Petal Style */
+.petal {
+    position: absolute;
+    top: -10%;
+    display: block;
+    /* Brighter white for better contrast */
+    background-color: rgba(255, 255, 255, 0.9);
+    /* Add glow effect */
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    border-radius: 150% 0 150% 0;
+    /* Standard Shape */
+    animation: fall linear infinite;
+    z-index: 1;
+}
+
+/* Shape Variations using nth-of-type selector cycles */
+.petal:nth-of-type(3n) {
+    border-radius: 50%;
+    /* Circle */
+}
+
+.petal:nth-of-type(3n+1) {
+    border-radius: 150% 0 150% 0;
+    /* Teardrop */
+}
+
+.petal:nth-of-type(3n+2) {
+    border-radius: 0 150% 0 150%;
+    /* Different angle teardrop */
+}
+
+.petal:nth-of-type(4n) {
+    background-color: rgba(255, 255, 255, 0.7);
+    /* Slightly less opaque but still visible */
+}
+
+@keyframes fall {
+    0% {
+        opacity: 0;
+        top: -10%;
+        transform: translateX(0) rotate(0deg);
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    20% {
+        transform: translateX(25px) rotate(45deg);
+    }
+
+    40% {
+        transform: translateX(-25px) rotate(90deg);
+    }
+
+    60% {
+        transform: translateX(25px) rotate(135deg);
+    }
+
+    80% {
+        transform: translateX(-25px) rotate(180deg);
+    }
+
+    100% {
+        opacity: 0;
+        top: 110%;
+        transform: translateX(0) rotate(225deg);
+    }
+}
+
+/* Randomization for 30 petals (Manual approximation for natural feel) */
+.petal:nth-child(1) {
+    left: 5%;
+    width: 15px;
+    height: 15px;
+    animation-duration: 10s;
+    animation-delay: 0s;
+}
+
+.petal:nth-child(2) {
+    left: 15%;
+    width: 25px;
+    height: 25px;
+    animation-duration: 12s;
+    animation-delay: 1s;
+}
+
+.petal:nth-child(3) {
+    left: 25%;
+    width: 20px;
+    height: 20px;
+    animation-duration: 8s;
+    animation-delay: 2s;
+}
+
+.petal:nth-child(4) {
+    left: 35%;
+    width: 18px;
+    height: 18px;
+    animation-duration: 14s;
+    animation-delay: 0.5s;
+}
+
+.petal:nth-child(5) {
+    left: 45%;
+    width: 22px;
+    height: 22px;
+    animation-duration: 11s;
+    animation-delay: 3s;
+}
+
+.petal:nth-child(6) {
+    left: 55%;
+    width: 12px;
+    height: 12px;
+    animation-duration: 9s;
+    animation-delay: 4s;
+}
+
+.petal:nth-child(7) {
+    left: 65%;
+    width: 30px;
+    height: 30px;
+    animation-duration: 15s;
+    animation-delay: 2.5s;
+}
+
+.petal:nth-child(8) {
+    left: 75%;
+    width: 16px;
+    height: 16px;
+    animation-duration: 13s;
+    animation-delay: 1.5s;
+}
+
+.petal:nth-child(9) {
+    left: 85%;
+    width: 20px;
+    height: 20px;
+    animation-duration: 10.5s;
+    animation-delay: 3.5s;
+}
+
+.petal:nth-child(10) {
+    left: 95%;
+    width: 24px;
+    height: 24px;
+    animation-duration: 12.5s;
+    animation-delay: 0.8s;
+}
+
+.petal:nth-child(11) {
+    left: 2%;
+    width: 14px;
+    height: 14px;
+    animation-duration: 11.5s;
+    animation-delay: 5s;
+}
+
+.petal:nth-child(12) {
+    left: 12%;
+    width: 22px;
+    height: 22px;
+    animation-duration: 13.5s;
+    animation-delay: 6s;
+}
+
+.petal:nth-child(13) {
+    left: 22%;
+    width: 18px;
+    height: 18px;
+    animation-duration: 9.5s;
+    animation-delay: 7s;
+}
+
+.petal:nth-child(14) {
+    left: 32%;
+    width: 26px;
+    height: 26px;
+    animation-duration: 15.5s;
+    animation-delay: 5.5s;
+}
+
+.petal:nth-child(15) {
+    left: 42%;
+    width: 16px;
+    height: 16px;
+    animation-duration: 12.5s;
+    animation-delay: 8s;
+}
+
+.petal:nth-child(16) {
+    left: 52%;
+    width: 28px;
+    height: 25px;
+    animation-duration: 14.5s;
+    animation-delay: 9s;
+}
+
+.petal:nth-child(17) {
+    left: 62%;
+    width: 14px;
+    height: 14px;
+    animation-duration: 10.5s;
+    animation-delay: 6.5s;
+}
+
+.petal:nth-child(18) {
+    left: 72%;
+    width: 24px;
+    height: 24px;
+    animation-duration: 13s;
+    animation-delay: 7.5s;
+}
+
+.petal:nth-child(19) {
+    left: 82%;
+    width: 20px;
+    height: 20px;
+    animation-duration: 11s;
+    animation-delay: 8.5s;
+}
+
+.petal:nth-child(20) {
+    left: 92%;
+    width: 18px;
+    height: 18px;
+    animation-duration: 14s;
+    animation-delay: 5.2s;
+}
+
+.petal:nth-child(21) {
+    left: 8%;
+    width: 20px;
+    height: 20px;
+    animation-duration: 12s;
+    animation-delay: 10s;
+}
+
+.petal:nth-child(22) {
+    left: 18%;
+    width: 16px;
+    height: 16px;
+    animation-duration: 10s;
+    animation-delay: 11s;
+}
+
+.petal:nth-child(23) {
+    left: 28%;
+    width: 24px;
+    height: 24px;
+    animation-duration: 15s;
+    animation-delay: 10.5s;
+}
+
+.petal:nth-child(24) {
+    left: 38%;
+    width: 14px;
+    height: 14px;
+    animation-duration: 9s;
+    animation-delay: 11.5s;
+}
+
+.petal:nth-child(25) {
+    left: 48%;
+    width: 22px;
+    height: 22px;
+    animation-duration: 13s;
+    animation-delay: 12s;
+}
+
+.petal:nth-child(26) {
+    left: 58%;
+    width: 18px;
+    height: 18px;
+    animation-duration: 11s;
+    animation-delay: 12.5s;
+}
+
+.petal:nth-child(27) {
+    left: 68%;
+    width: 26px;
+    height: 26px;
+    animation-duration: 14s;
+    animation-delay: 9.5s;
+}
+
+.petal:nth-child(28) {
+    left: 78%;
+    width: 16px;
+    height: 16px;
+    animation-duration: 10.5s;
+    animation-delay: 10.2s;
+}
+
+.petal:nth-child(29) {
+    left: 88%;
+    width: 20px;
+    height: 20px;
+    animation-duration: 12.5s;
+    animation-delay: 11.2s;
+}
+
+.petal:nth-child(30) {
+    left: 98%;
+    width: 24px;
+    height: 24px;
+    animation-duration: 15s;
+    animation-delay: 9.8s;
+}
